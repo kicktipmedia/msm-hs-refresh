@@ -40,13 +40,13 @@
         "iso": "2026-12-04",
         "date": "Fri Dec 4",
         "ha": null,
-        "opp": "TBA",
+        "opp": "Texas Tech",
         "time": "6:00 PM MT",
         "tv": "ABC",
         "neutral": true,
-        "label": "Big 12 Championship",
-        "site": "Arlington, Texas",
-        "note": "if qualified"
+        "label": "vs Texas Tech",
+        "site": "AT&T Stadium, Arlington",
+        "note": "Big 12 Championship"
       }
     ],
     "usu": [
@@ -66,18 +66,6 @@
         "time": "7:30 PM MT",
         "tv": "USA Network",
         "site": "Logan"
-      },
-      {
-        "iso": "2026-12-04",
-        "date": "Fri Dec 4",
-        "ha": null,
-        "opp": "TBA",
-        "time": "6:00 PM MT",
-        "tv": "CBS",
-        "neutral": true,
-        "label": "Pac-12 Championship",
-        "site": "TBA",
-        "note": "if qualified"
       }
     ],
     "weber": [
@@ -133,7 +121,8 @@
       "2026-10-31",
       "2026-11-07",
       "2026-11-14",
-      "2026-11-21"
+      "2026-11-21",
+      "2026-11-28"
     ],
     "utah": [
       "2026-09-03",
@@ -146,7 +135,8 @@
       "2026-10-31",
       "2026-11-07",
       "2026-11-14",
-      "2026-11-21"
+      "2026-11-21",
+      "2026-11-27"
     ],
     "usu": [
       "2026-09-05",
@@ -159,7 +149,8 @@
       "2026-10-31",
       "2026-11-07",
       "2026-11-14",
-      "2026-11-21"
+      "2026-11-21",
+      "2026-11-28"
     ],
     "weber": [
       "2026-08-28",
@@ -173,7 +164,8 @@
       "2026-10-24",
       "2026-10-31",
       "2026-11-14",
-      "2026-11-21"
+      "2026-11-21",
+      "2026-11-28"
     ],
     "suu": [
       "2026-08-29",
