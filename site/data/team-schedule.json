@@ -86,6 +86,17 @@
         "tv": "ESPN+",
         "label": "NCAA FCS Playoffs First Round",
         "site": "Ogden"
+      },
+      {
+        "iso": "2026-12-05",
+        "date": "Sat Dec 5",
+        "ha": "at",
+        "opp": "South Dakota State",
+        "time": "1:00 PM MT",
+        "tv": "ESPN+",
+        "label": "at South Dakota State",
+        "note": "NCAA FCS Playoffs Second Round",
+        "site": "Dana J. Dykhouse Stadium, Brookings, S.D."
       }
     ],
     "suu": [
