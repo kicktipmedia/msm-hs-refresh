@@ -414,4 +414,38 @@ check "HS polish: name wrap CSS, in-site hashes resolve, tab JS, second pass no-
 # Offseason champions: sourced 6A/5A state finals stay on the HS ticker until the next season has a posted game; earlier rounds keep the 7-day rule.
 python3 "$ROOT/tests/champs_check.py" "$ROOT" > "$OUT/champs.out" 2> "$OUT/champs.err"; echo $? > "$OUT/champs.rc"
 check "HS ticker keeps sourced state finals through the offseason, rolls off on a next-season game, earlier rounds expire in 7 days" "[ \$(cat $OUT/champs.rc) = 0 ]"
+# CI toolchain install (tools/ci_setup.sh): a transient apt/npm blip is retried; a persistent one soft-skips scheduled runs
+# (ok=false, exit 0) and hard-fails dispatch runs (exit 1). Fake commands, no network, no sleeping.
+S="$OUT/setup"; mkdir -p "$S"
+sh_run(){ n=$1; shift; ( cd "$S"; rm -f "$n.out" "$n.cnt"; env -u GITHUB_OUTPUT HS_SETUP_SLEEP=0 GITHUB_OUTPUT="$S/$n.out" "$@" bash "$ROOT/tools/ci_setup.sh" > "$S/$n.log" 2>&1; echo $? > "$S/$n.rc" ); }
+# fail the first 2 calls, then succeed (the Dec 1 apt blip)
+FLAKY="n=\$(cat $S/s1.cnt 2>/dev/null || echo 0); echo \$((n+1)) > $S/s1.cnt; [ \$n -ge 2 ]"
+sh_run s1 HS_NPM_CMD=true HS_PIP_CMD=true "HS_PW_CMD=$FLAKY"
+check "S1 flaky playwright/apt install is retried and ends ok=true, exit 0" "[ \$(cat $S/s1.rc) = 0 ] && grep -qx 'ok=true' $S/s1.out && [ \$(cat $S/s1.cnt) = 3 ]"
+sh_run s2 HS_NPM_CMD=true HS_PIP_CMD=true HS_PW_CMD=false HS_SETUP_SOFT=1
+check "S2 persistent failure on a scheduled run soft-skips: exit 0, ok=false, ::warning::, no ok=true" "[ \$(cat $S/s2.rc) = 0 ] && grep -qx 'ok=false' $S/s2.out && ! grep -q 'ok=true' $S/s2.out && grep -q '::warning' $S/s2.log"
+sh_run s3 HS_NPM_CMD=true HS_PIP_CMD=true HS_PW_CMD=false
+check "S3 persistent failure on a manual dispatch stays red: exit 1, ok=false, ::error::" "[ \$(cat $S/s3.rc) = 1 ] && grep -qx 'ok=false' $S/s3.out && grep -q '::error' $S/s3.log"
+sh_run s4 HS_NPM_CMD=false HS_PIP_CMD='touch '$S'/s4.pipran' HS_PW_CMD='touch '$S'/s4.pwran' HS_SETUP_SOFT=1
+check "S4 a failed npm install stops before pip/playwright and never reports ok=true" "[ \$(cat $S/s4.rc) = 0 ] && grep -qx 'ok=false' $S/s4.out && [ ! -e $S/s4.pipran ] && [ ! -e $S/s4.pwran ]"
+sh_run s5 HS_NPM_CMD=true HS_PIP_CMD=true HS_PW_CMD=true HS_SETUP_SOFT=1
+check "S5 clean install: ok=true, exit 0, first attempt" "[ \$(cat $S/s5.rc) = 0 ] && grep -qx 'ok=true' $S/s5.out"
+# Workflow wiring: every step that runs the refresh/tests/token check is gated on setup ok; guard/deploy failures still map to the red 'Fail on nonzero' step.
+python3 - << PY > "$OUT/wf.out" 2> "$OUT/wf.err"; echo $? > "$OUT/wf.rc"
+try:
+    import yaml
+except ImportError:  # stock runner python has no PyYAML; the box run covers this check
+    print("skip: no PyYAML"); raise SystemExit(0)
+w = yaml.safe_load(open("$ROOT/.github/workflows/hs-refresh.yml"))
+st = {x.get("name"): x for x in w["jobs"]["refresh"]["steps"] if x.get("name")}
+g = lambda n: next(v for k, v in st.items() if k.startswith(n))
+setup = g("Install wrangler")
+assert setup["id"] == "setup" and "HS_SETUP_SOFT" in setup["env"] and "schedule" in setup["env"]["HS_SETUP_SOFT"], "soft only on schedule"
+for n in ("Offline tests", "Check Cloudflare API token", "Refresh", "Open hs-pending"):
+    assert "steps.setup.outputs.ok == 'true'" in g(n)["if"], n
+assert "steps.run.outputs.rc != '0'" in g("Fail on nonzero")["if"] and "continue-on-error" not in g("Fail on nonzero")
+assert "continue-on-error" not in setup and "continue-on-error" not in g("Refresh")
+print("ok")
+PY
+check "W1 workflow: install step soft only on schedule; tests/token/refresh/issues gated on setup; Fail-on-nonzero still red" "[ \$(cat $OUT/wf.rc) = 0 ]"
 exit $fail

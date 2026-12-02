@@ -2,6 +2,7 @@ name: hs-refresh
 on:
   schedule:
     - cron: '0 13,14 * * *'      # 7 AM MT daily (13 UTC in MDT, 14 UTC in MST; script keeps only MT hour 7)
+    - cron: '30 13,14 * * *'     # 7:30 AM MT backup: GitHub drops/delays scheduled runs; input-hash skip makes a repeat a no-op
     - cron: '*/30 0-7 * * *'     # 6 PM-12:30 AM MT, only acts on game days in data/hs_schedule.json
   workflow_dispatch:
     inputs:
@@ -24,25 +25,33 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: Install wrangler + playwright
-        run: |
-          npm i -g wrangler@4 >/dev/null
-          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - name: Install wrangler + playwright (retried; scheduled-run blips skip instead of failing)
+        id: setup
+        env:
+          HS_SETUP_SOFT: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: bash tools/ci_setup.sh
       - name: Offline tests (fixtures, no deploy)
+        if: steps.setup.outputs.ok == 'true'
         run: tests/run_tests.sh /tmp/hs-tests
       - name: Check Cloudflare API token
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.deploy_target != 'none')
+        if: steps.setup.outputs.ok == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.deploy_target != 'none'))
         run: python3 tools/check_cf_token.py
       - name: Refresh
         id: run
+        if: steps.setup.outputs.ok == 'true'
         run: |
           T='${{ github.event_name == 'schedule' && 'production' || inputs.deploy_target }}'
           ARGS="--target $T --event ${{ github.event_name }}"
           [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
           [ "${{ inputs.ignore_window }}" = "true" ] && ARGS="$ARGS --ignore-window"
           set +e; python tools/run.py $ARGS; rc=$?; echo "rc=$rc" >> $GITHUB_OUTPUT; echo "target=$T" >> $GITHUB_OUTPUT; exit 0
+      - name: Setup blip report (scheduled run skipped, nothing deployed)
+        if: always() && steps.setup.outputs.ok == 'false'
+        run: |
+          printf '{"now":"%s","target":"none","event":"%s","status":"skip-setup","exit":0,"steps":["toolchain install failed after retries; refresh not attempted; guard/deploy/verify did not run"],"issues":[]}\n' "$(date -u +%FT%TZ)" "${{ github.event_name }}" > /tmp/hs-setup-report.json
+          { echo "## HS refresh: skip-setup"; echo; echo "Toolchain install failed after retries (transient runner/network blip). Refresh was not attempted and nothing was deployed. The next scheduled run retries."; } >> "$GITHUB_STEP_SUMMARY"
       - name: Open hs-pending issues (dedup by title)
-        if: always()
+        if: always() && steps.setup.outputs.ok == 'true'
         run: |
           [ -f report.json ] || exit 0
           gh label create hs-pending --color D93F0B -f >/dev/null 2>&1 || true
@@ -77,7 +86,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: hs-refresh-report, path: "report.json\n/tmp/hs-tests\n"}
+        with: {name: hs-refresh-report, path: "report.json\n/tmp/hs-tests\n/tmp/hs-setup-report.json\n"}
       - name: Fail on nonzero
         if: steps.run.outputs.rc != '' && steps.run.outputs.rc != '0'
         run: exit ${{ steps.run.outputs.rc }}
