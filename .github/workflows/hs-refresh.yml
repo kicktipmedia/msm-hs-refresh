@@ -9,7 +9,7 @@ on:
       deploy_target: {type: choice, options: [none, preview, production], default: preview}
       force: {type: boolean, default: false}
       ignore_window: {type: boolean, default: true}
-permissions: {contents: write, issues: write}
+permissions: {contents: write, issues: write, actions: read}  # actions: read lets setup_skip_report.sh look at the previous scheduled run
 concurrency: {group: hs-refresh, cancel-in-progress: false}
 jobs:
   refresh:
@@ -45,11 +45,9 @@ jobs:
           [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
           [ "${{ inputs.ignore_window }}" = "true" ] && ARGS="$ARGS --ignore-window"
           set +e; python tools/run.py $ARGS; rc=$?; echo "rc=$rc" >> $GITHUB_OUTPUT; echo "target=$T" >> $GITHUB_OUTPUT; exit 0
-      - name: Setup blip report (scheduled run skipped, nothing deployed)
+      - name: Setup blip report (install failed after retries; nothing deployed; 2nd consecutive scheduled skip opens an issue)
         if: always() && steps.setup.outputs.ok == 'false'
-        run: |
-          printf '{"now":"%s","target":"none","event":"%s","status":"skip-setup","exit":0,"steps":["toolchain install failed after retries; refresh not attempted; guard/deploy/verify did not run"],"issues":[]}\n' "$(date -u +%FT%TZ)" "${{ github.event_name }}" > /tmp/hs-setup-report.json
-          { echo "## HS refresh: skip-setup"; echo; echo "Toolchain install failed after retries (transient runner/network blip). Refresh was not attempted and nothing was deployed. The next scheduled run retries."; } >> "$GITHUB_STEP_SUMMARY"
+        run: bash tools/setup_skip_report.sh
       - name: Open hs-pending issues (dedup by title)
         if: always() && steps.setup.outputs.ok == 'true'
         run: |

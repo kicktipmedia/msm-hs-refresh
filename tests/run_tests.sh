@@ -434,13 +434,20 @@ check "S5 clean install: ok=true, exit 0, first attempt" "[ \$(cat $S/s5.rc) = 0
 python3 - << PY > "$OUT/wf.out" 2> "$OUT/wf.err"; echo $? > "$OUT/wf.rc"
 try:
     import yaml
-except ImportError:  # stock runner python has no PyYAML; the box run covers this check
-    print("skip: no PyYAML"); raise SystemExit(0)
+except ImportError:
+    import os
+    if os.environ.get("CI") == "true": raise SystemExit("PyYAML missing in CI: ci_setup.sh must install it")  # never vacuous on the runner
+    print("skip: no PyYAML (local only)"); raise SystemExit(0)
 w = yaml.safe_load(open("$ROOT/.github/workflows/hs-refresh.yml"))
 st = {x.get("name"): x for x in w["jobs"]["refresh"]["steps"] if x.get("name")}
 g = lambda n: next(v for k, v in st.items() if k.startswith(n))
 setup = g("Install wrangler")
 assert setup["id"] == "setup" and "HS_SETUP_SOFT" in setup["env"] and "schedule" in setup["env"]["HS_SETUP_SOFT"], "soft only on schedule"
+assert "pyyaml" in open("$ROOT/tools/ci_setup.sh").read(), "pyyaml install"
+assert w["permissions"].get("actions") == "read" and w["permissions"].get("issues") == "write", "perms"
+blip = g("Setup blip report")
+assert "steps.setup.outputs.ok == 'false'" in blip["if"] and blip["run"].strip() == "bash tools/setup_skip_report.sh", "blip step"
+assert "STEP_PREFIX='Setup blip report'" in open("$ROOT/tools/setup_skip_report.sh").read(), "detector prefix == step name"
 for n in ("Offline tests", "Check Cloudflare API token", "Refresh", "Open hs-pending"):
     assert "steps.setup.outputs.ok == 'true'" in g(n)["if"], n
 assert "steps.run.outputs.rc != '0'" in g("Fail on nonzero")["if"] and "continue-on-error" not in g("Fail on nonzero")
@@ -448,4 +455,5 @@ assert "continue-on-error" not in setup and "continue-on-error" not in g("Refres
 print("ok")
 PY
 check "W1 workflow: install step soft only on schedule; tests/token/refresh/issues gated on setup; Fail-on-nonzero still red" "[ \$(cat $OUT/wf.rc) = 0 ]"
+. "$ROOT/tests/setup_check.sh"
 exit $fail
