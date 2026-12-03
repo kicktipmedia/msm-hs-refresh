@@ -1,191 +1,191 @@
 {
  "poll": "College Football Playoff Selection Committee rankings",
  "label": "CFP",
- "release_date": "2026-11-24",
- "release_label": "Nov 24",
- "as_of": "games played through Saturday, Nov 21, 2026",
- "edition": "fourth rankings of 2026",
- "source_url": "https://collegefootballplayoff.com/news/2026/11/24/rankings",
- "source": "official CFP release (collegefootballplayoff.com/rankings), fetched 2026-11-24; cross-checked against ESPN Playoff Committee Rankings",
- "next_release": "2026-12-01",
+ "release_date": "2026-12-01",
+ "release_label": "Dec 1",
+ "as_of": "games played through Saturday, Nov 28, 2026",
+ "edition": "fifth rankings of 2026",
+ "source_url": "https://collegefootballplayoff.com/news/2026/12/1/rankings",
+ "source": "ESPN Playoff Committee Rankings (CFP Rankings Week 14), fetched 2026-12-03; CFP rankings released Dec 1, 2026",
+ "next_release": "2026-12-06",
  "dropped_out": [
-  "Kentucky (16)",
-  "Boise State (17)",
-  "South Carolina (21)"
+  "Louisville (19)",
+  "Missouri (23)",
+  "Nebraska (25)"
  ],
  "entries": [
   {
    "rank": 1,
    "team": "Georgia",
-   "record": "10-1",
+   "record": "11-1",
    "prev_rank": 1,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 2,
    "team": "Utah",
-   "record": "11-0",
+   "record": "12-0",
    "prev_rank": 2,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 3,
    "team": "Texas",
-   "record": "9-2",
-   "prev_rank": 5,
+   "record": "10-2",
+   "prev_rank": 3,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 4,
    "team": "Notre Dame",
-   "record": "10-1",
-   "prev_rank": 6,
+   "record": "11-1",
+   "prev_rank": 4,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 5,
    "team": "Tennessee",
-   "record": "9-2",
-   "prev_rank": 9,
+   "record": "10-2",
+   "prev_rank": 5,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 6,
-   "team": "Alabama",
-   "record": "9-2",
-   "prev_rank": 3,
-   "source": "collegefootballplayoff.com"
-  },
-  {
-   "rank": 7,
    "team": "Miami",
-   "record": "10-1",
+   "record": "11-1",
    "prev_rank": 7,
    "source": "collegefootballplayoff.com"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "team": "Wake Forest",
-   "record": "10-1",
-   "prev_rank": 11,
-   "source": "collegefootballplayoff.com"
-  },
-  {
-   "rank": 9,
-   "team": "UCLA",
-   "record": "10-1",
-   "prev_rank": 4,
-   "source": "collegefootballplayoff.com"
-  },
-  {
-   "rank": 10,
-   "team": "BYU",
-   "record": "9-2",
-   "prev_rank": 10,
-   "source": "collegefootballplayoff.com"
-  },
-  {
-   "rank": 11,
-   "team": "Texas Tech",
-   "record": "10-1",
-   "prev_rank": 12,
-   "source": "collegefootballplayoff.com"
-  },
-  {
-   "rank": 12,
-   "team": "Oregon",
-   "record": "8-3",
-   "prev_rank": 13,
-   "source": "collegefootballplayoff.com"
-  },
-  {
-   "rank": 13,
-   "team": "Iowa",
-   "record": "9-2",
-   "prev_rank": 15,
-   "source": "collegefootballplayoff.com"
-  },
-  {
-   "rank": 14,
-   "team": "Indiana",
-   "record": "9-2",
+   "record": "11-1",
    "prev_rank": 8,
    "source": "collegefootballplayoff.com"
   },
   {
-   "rank": 15,
+   "rank": 8,
+   "team": "BYU",
+   "record": "10-2",
+   "prev_rank": 10,
+   "source": "collegefootballplayoff.com"
+  },
+  {
+   "rank": 9,
+   "team": "Texas Tech",
+   "record": "11-1",
+   "prev_rank": 11,
+   "source": "collegefootballplayoff.com"
+  },
+  {
+   "rank": 10,
+   "team": "Iowa",
+   "record": "10-2",
+   "prev_rank": 13,
+   "source": "collegefootballplayoff.com"
+  },
+  {
+   "rank": 11,
+   "team": "Indiana",
+   "record": "10-2",
+   "prev_rank": 14,
+   "source": "collegefootballplayoff.com"
+  },
+  {
+   "rank": 12,
    "team": "USC",
-   "record": "8-3",
-   "prev_rank": 18,
+   "record": "9-3",
+   "prev_rank": 15,
+   "source": "collegefootballplayoff.com"
+  },
+  {
+   "rank": 13,
+   "team": "Alabama",
+   "record": "9-3",
+   "prev_rank": 6,
+   "source": "collegefootballplayoff.com"
+  },
+  {
+   "rank": 14,
+   "team": "UCLA",
+   "record": "10-2",
+   "prev_rank": 9,
+   "source": "collegefootballplayoff.com"
+  },
+  {
+   "rank": 15,
+   "team": "Oklahoma",
+   "record": "8-4",
+   "prev_rank": 17,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 16,
    "team": "Arizona",
-   "record": "8-3",
-   "prev_rank": 19,
+   "record": "9-3",
+   "prev_rank": 16,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 17,
-   "team": "Oklahoma",
-   "record": "7-4",
-   "prev_rank": 22,
+   "team": "Oregon",
+   "record": "8-4",
+   "prev_rank": 12,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 18,
    "team": "Houston",
-   "record": "8-3",
-   "prev_rank": 20,
+   "record": "9-3",
+   "prev_rank": 18,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 19,
-   "team": "Louisville",
-   "record": "8-3",
-   "prev_rank": 23,
+   "team": "Florida",
+   "record": "8-4",
+   "prev_rank": 20,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 20,
-   "team": "Florida",
-   "record": "7-4",
-   "prev_rank": 24,
+   "team": "Ohio State",
+   "record": "8-4",
+   "prev_rank": 21,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 21,
-   "team": "Ohio State",
-   "record": "7-4",
-   "prev_rank": 14,
+   "team": "Ole Miss",
+   "record": "8-4",
+   "prev_rank": 22,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 22,
-   "team": "Ole Miss",
-   "record": "7-4",
-   "prev_rank": 25,
+   "team": "Washington",
+   "record": "8-4",
+   "prev_rank": 24,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 23,
-   "team": "Missouri",
-   "record": "7-4",
+   "team": "Auburn",
+   "record": "8-4",
    "prev_rank": null,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 24,
-   "team": "Washington",
-   "record": "7-4",
+   "team": "Kentucky",
+   "record": "8-4",
    "prev_rank": null,
    "source": "collegefootballplayoff.com"
   },
   {
    "rank": 25,
-   "team": "Nebraska",
-   "record": "7-4",
+   "team": "Wisconsin",
+   "record": "8-4",
    "prev_rank": null,
    "source": "collegefootballplayoff.com"
   }

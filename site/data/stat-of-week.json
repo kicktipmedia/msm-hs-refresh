@@ -1,97 +1,89 @@
 {
- "week": "2026-11-14",
- "through": "2026-11-07",
- "note": "Factual stats only, each from an official athletics site. No projections. Weber State was off Nov 7, so its stat is from Oct 31.",
+ "week": "2026-12-04",
+ "through": "2026-11-28",
+ "note": "Factual stats only, each from an official athletics site or ESPN box score. No projections. Southern Utah and Utah Tech finished their seasons Nov 21, so their stats are from Nov 21.",
  "stats": [
   {
    "team": "byu",
    "name": "BYU",
-   "num": "118",
+   "num": "161",
    "label": "Receiving yards by Legend Glasker",
-   "line": "Legend Glasker led BYU with 118 receiving yards, including a 75-yard touchdown catch from Bear Bachmeier, in the 28-20 loss at Utah. Walker Lyons added 97 yards on seven catches. BYU is 7-2 overall and 4-2 in Big 12 play.",
-   "game": "Utah 28, BYU 20 \u2014 Sat Nov 7, Salt Lake City",
+   "line": "Legend Glasker caught eight passes for 161 yards and two touchdowns, including a 77-yard score in the first quarter, in the 42-10 win over Cincinnati. Bear Bachmeier threw for 332 yards and three touchdowns. BYU finished 10-2 overall and 7-2 in Big 12 play.",
+   "game": "BYU 42, Cincinnati 10 — Sat Nov 28, Provo",
    "sources": [
     {
-     "name": "BYU Athletics",
-     "url": "https://byucougars.com/news/2026/11/7/byu-vs-utah-110726"
-    },
-    {
-     "name": "ESPN game data (records)",
-     "url": "https://www.espn.com/college-football/recap/_/gameId/401856849"
+     "name": "ESPN box score",
+     "url": "https://www.espn.com/college-football/game/_/gameId/401856876"
     }
    ]
   },
   {
    "team": "utah",
    "name": "Utah",
-   "num": "4",
-   "label": "Interceptions of Bear Bachmeier",
-   "line": "Utah intercepted Bear Bachmeier four times, its most in a game since Oct. 1, 2022 and the most Bachmeier has thrown in his career. Trey Reynolds ended a BYU drive in the red zone with 4:39 left, and Nate Ritchie intercepted BYU's last pass in the closing seconds of the 28-20 win. Utah is 9-0 overall and 6-0 in Big 12 play with a nation's-best 15 straight wins.",
-   "game": "Utah 28, BYU 20 \u2014 Sat Nov 7, Salt Lake City",
+   "num": "393",
+   "label": "Passing yards by Devon Dampier",
+   "line": "Devon Dampier completed 17 of 21 passes for 393 yards and five touchdowns in the 52-28 win over West Virginia. Braden Pegan caught five passes for 134 yards and two touchdowns. Utah finished the regular season 12-0 overall and 9-0 in Big 12 play.",
+   "game": "Utah 52, West Virginia 28 — Fri Nov 27, Salt Lake City",
    "sources": [
     {
-     "name": "Utah Athletics",
-     "url": "https://utahutes.com/news/2026/11/7/football-no-3-utah-moves-to-9-0-with-rivalry-win-over-no-9-byu"
+     "name": "ESPN box score",
+     "url": "https://www.espn.com/college-football/game/_/gameId/401856880"
     }
    ]
   },
   {
    "team": "usu",
    "name": "Utah State",
-   "num": "16",
-   "label": "Rushing yards allowed to Fresno State",
-   "line": "Utah State held Fresno State to 16 rushing yards, the fewest the Aggies have allowed since 12 against San Jose State in 2021, and recorded 10 tackles for loss in the 17-10 win. Ronnie Mageo had a career-high 3.5 of them. Utah State is 4-5 overall and 3-2 in Pac-12 play.",
-   "game": "Utah State 17, Fresno State 10 \u2014 Sat Nov 7, Logan",
+   "num": "326",
+   "label": "Passing yards by McCae Hillstead",
+   "line": "McCae Hillstead completed 18 of 31 passes for 326 yards in the 37-31 win over Texas State, and Kaina Watson caught six passes for 129 yards. Utah State finished 5-7 overall and 3-4 in Pac-12 play.",
+   "game": "Utah State 37, Texas State 31 — Sat Nov 28, Logan",
    "sources": [
     {
-     "name": "Utah State Athletics",
-     "url": "https://utahstateaggies.com/news/2026/11/8/aggie-football-staves-off-fresno-state-for-17-10-victory.aspx"
+     "name": "ESPN box score",
+     "url": "https://www.espn.com/college-football/game/_/gameId/401860928"
     }
    ]
   },
   {
    "team": "weber",
    "name": "Weber State",
-   "num": "388",
-   "label": "Total yards by Nate Dahle",
-   "line": "Freshman quarterback Nate Dahle threw for 309 yards and three touchdowns and ran for 79 yards and another score, totaling 388 yards of offense in Weber State's 38-14 win over UC Davis. Weber State was off last week and is 6-4 overall and 5-2 in Big Sky play.",
-   "game": "Weber State 38, UC Davis 14 \u2014 Sat Oct 31, Ogden",
+   "num": "450",
+   "label": "Passing yards by Nate Dahle",
+   "line": "Nate Dahle completed 24 of 34 passes for 450 yards and five touchdowns in the 48-10 win over Western Illinois in the first round of the NCAA FCS Playoffs. Tate Kjar caught eight passes for 153 yards. Weber State is 9-4 overall.",
+   "game": "Weber State 48, Western Illinois 10 — Sat Nov 28, Ogden",
    "sources": [
     {
-     "name": "Weber State Athletics",
-     "url": "https://weberstatesports.com/news/2026/10/31/football-weber-state-rolls-past-uc-davis-28-14-for-sixth-win-of-the-season"
+     "name": "ESPN box score",
+     "url": "https://www.espn.com/college-football/game/_/gameId/401934099"
     }
    ]
   },
   {
    "team": "suu",
    "name": "Southern Utah",
-   "num": "1,289",
-   "label": "Rushing yards by Floyd Chalk this season",
-   "line": "Floyd Chalk ran for 66 yards in the 31-24 win over Northern Colorado, pushing his season total to 1,289 yards, past Joe Dupaix (1,246 in 1996) for eighth on Southern Utah's single-season list. Southern Utah is 4-6 overall and 3-4 in Big Sky play.",
-   "game": "Southern Utah 31, Northern Colorado 24 \u2014 Sat Nov 7, Cedar City",
+   "num": "65",
+   "label": "Points scored against Chicago State",
+   "line": "Southern Utah beat Chicago State 65-3 at Eccles Coliseum in its season finale, with Floyd Chalk running for three touchdowns. The Thunderbirds finished 6-6 overall and 4-4 in Big Sky play.",
+   "game": "Southern Utah 65, Chicago State 3 — Sat Nov 21, Cedar City",
    "sources": [
     {
-     "name": "Southern Utah Athletics",
-     "url": "https://suutbirds.com/news/2026/11/7/football-thunderbirds-turn-back-bears-in-big-sky-battle.aspx"
-    },
-    {
-     "name": "Southern Utah Athletics season stats",
-     "url": "https://suutbirds.com/sports/football/stats/2026"
+     "name": "Southern Utah Athletics box score",
+     "url": "https://suutbirds.com/sports/football/stats/2026/chicago-state-university/boxscore/13248"
     }
    ]
   },
   {
    "team": "utech",
    "name": "Utah Tech",
-   "num": "267",
-   "label": "Total yards allowed to UC Davis",
-   "line": "Utah Tech's defense limited UC Davis to 267 total yards, with two sacks and four tackles for loss, and Will Alovao returned his first career interception to the UC Davis 15 to set up the opening touchdown in the 24-17 loss. Utah Tech is 1-9 overall and 1-6 in Big Sky play.",
-   "game": "UC Davis 24, Utah Tech 17 \u2014 Sat Nov 7, Davis, Calif.",
+   "num": "2",
+   "label": "Interceptions by Brevin Czosnyka",
+   "line": "Brevin Czosnyka intercepted two passes, the first returned 32 yards to the Weber State 5 to set up a touchdown, in the 31-24 loss at Weber State. Utah Tech finished 1-11 overall and 1-8 in Big Sky play.",
+   "game": "Weber State 31, Utah Tech 24 — Sat Nov 21, Ogden",
    "sources": [
     {
-     "name": "Utah Tech Athletics",
-     "url": "https://utahtechtrailblazers.com/news/2026/11/8/football-trailblazers-come-up-just-short-in-defensive-battle-at-uc-davis-on-saturday-night.aspx"
+     "name": "Utah Tech Athletics box score",
+     "url": "https://utahtechtrailblazers.com/sports/football/stats/2026/weber-state/boxscore/11332"
     }
    ]
   }
