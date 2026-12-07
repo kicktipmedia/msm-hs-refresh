@@ -17,6 +17,16 @@
         "opp": "Cincinnati",
         "time": "1:30 PM MT",
         "tv": "FOX"
+      },
+      {
+        "iso": "2026-12-18",
+        "date": "Fri Dec 18",
+        "ha": "vs",
+        "opp": "Indiana",
+        "time": "6:00 PM MT",
+        "tv": "ESPN",
+        "label": "CFP First Round",
+        "site": "LaVell Edwards Stadium, Provo"
       }
     ],
     "utah": [
@@ -47,6 +57,18 @@
         "label": "vs Texas Tech",
         "site": "AT&T Stadium, Arlington",
         "note": "Big 12 Championship"
+      },
+      {
+        "iso": "2026-12-30",
+        "date": "Wed Dec 30",
+        "ha": null,
+        "opp": "",
+        "time": "5:30 PM MT",
+        "tv": "TNT/truTV/HBO Max",
+        "neutral": true,
+        "label": "CFP Quarterfinal vs Miami/Texas Tech winner",
+        "site": "State Farm Stadium, Glendale, Ariz.",
+        "note": "Vrbo Fiesta Bowl"
       }
     ],
     "usu": [
