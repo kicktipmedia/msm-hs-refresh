@@ -27,6 +27,17 @@
         "tv": "ESPN",
         "label": "CFP First Round",
         "site": "LaVell Edwards Stadium, Provo"
+      },
+      {
+        "iso": "2027-01-01",
+        "date": "Fri Jan 1",
+        "ha": "vs",
+        "opp": "Georgia",
+        "time": "2:00 PM MT",
+        "tv": "ABC/ESPN",
+        "label": "vs Georgia",
+        "site": "Mercedes-Benz Stadium, Atlanta",
+        "note": "Peach Bowl"
       }
     ],
     "utah": [
@@ -155,7 +166,8 @@
       "2026-11-07",
       "2026-11-14",
       "2026-11-21",
-      "2026-11-28"
+      "2026-11-28",
+      "2026-12-18"
     ],
     "utah": [
       "2026-09-03",
