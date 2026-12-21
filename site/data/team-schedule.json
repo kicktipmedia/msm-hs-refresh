@@ -25,7 +25,7 @@
         "opp": "Indiana",
         "time": "6:00 PM MT",
         "tv": "ESPN",
-        "label": "CFP First Round",
+        "label": "College Football Playoff First Round",
         "site": "LaVell Edwards Stadium, Provo"
       },
       {
@@ -77,7 +77,7 @@
         "time": "5:30 PM MT",
         "tv": "TNT/truTV/HBO Max",
         "neutral": true,
-        "label": "CFP Quarterfinal vs Miami",
+        "label": "College Football Playoff Quarterfinal vs Miami",
         "site": "State Farm Stadium, Glendale, Ariz.",
         "note": "Vrbo Fiesta Bowl"
       }
