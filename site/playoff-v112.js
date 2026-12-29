@@ -51,7 +51,7 @@ var UT={'BYU Cougars':'/team/byu/','Utah Utes':'/team/utah/','Utah State Aggies'
 /* ===== COPY CONSTANTS: swap wording here only (approved by Jared, Oct 23, 2026) ===== */
 var C={
   LABEL:'Hypothetical: your scenario, not an MSM ranking or prediction',
-  RULES_AI:'AI-generated what-if. It can be wrong. Check the official CFP rankings.',
+  RULES_AI:'AI-generated what-if. It can be wrong. Check the official College Football Playoff rankings.',
   TABS:{msm:'Our Rankings',ap:'AP Poll',cm:'Committee Style'},
   CM_NOTE:'Based on how the committee handled the 2024 and 2025 seasons under the 12-team format. It is not what the committee will do.',
   PRESETS:['Utah wins out','BYU wins the Big 12','Utah beats BYU in the Big 12 title game','Utah State wins the Pac-12']
@@ -225,7 +225,7 @@ var CMR={
   seed:{t:'Seeds follow the ranking',p:'Seeds follow the final ranking. The top four teams get byes, with or without a conference title.',ids:['seed25']},
   bubble:{t:'Bubble',p:'At the cut line, the higher-ranked team gets the last at-large spot. A title game loss can still leave a bubble team out.',ids:['mia25','byu25']}
 };
-function cmSrc(){return AP&&AP.cfp_published&&AP.cfp&&AP.cfp.ranks&&AP.cfp.ranks.length?{cfp:true,lab:'Official CFP rankings, '+AP.cfp.date}:{cfp:false,lab:'AP Top 25 (used until the official CFP rankings come out)'}}
+function cmSrc(){return AP&&AP.cfp_published&&AP.cfp&&AP.cfp.ranks&&AP.cfp.ranks.length?{cfp:true,lab:'Official College Football Playoff rankings, '+AP.cfp.date}:{cfp:false,lab:'AP Top 25 (used until the official College Football Playoff rankings come out)'}}
 function cmPrec(id){return CMN?CMN.precedents.filter(function(x){return x.id===id})[0]:null}
 /* rule 1: title game losers keep their place ahead of at-large teams they led in the base order */
 function cmRules(o,S){
@@ -249,9 +249,9 @@ function cmNotes(P){
   if(last&&fo)N.push({n:fo.n,rule:'bubble',txt:'Cut line: '+last.s+' (No. '+last.r+') gets the last at-large spot over '+fo.s+' (No. '+fo.r+').'+((S.tl||[]).indexOf(fo.n)>=0?' '+fo.s+' lost its title game and sits just outside, like BYU in 2025.':'')});
   return N;
 }
-function cmLink(id){var p=cmPrec(id);if(!p)return'';return'<li>'+esc(p.text)+' <a class="txt" href="'+esc(p.url)+'" target="_blank" rel="noopener">Final CFP rankings, '+p.season+'</a></li>'}
+function cmLink(id){var p=cmPrec(id);if(!p)return'';return'<li>'+esc(p.text)+' <a class="txt" href="'+esc(p.url)+'" target="_blank" rel="noopener">Final College Football Playoff rankings, '+p.season+'</a></li>'}
 function cmHtml(P){
-  if(!CMN)return'';var N=cmNotes(P),src=cmSrc(),h='<section class="cmr" aria-labelledby="cmr-h"><h3 id="cmr-h">Committee patterns we apply</h3><p class="meta">Base order: '+esc(src.lab)+'. Every rule comes from the 2024 and 2025 final CFP rankings.</p><ol class="cmr-l">';
+  if(!CMN)return'';var N=cmNotes(P),src=cmSrc(),h='<section class="cmr" aria-labelledby="cmr-h"><h3 id="cmr-h">Committee patterns we apply</h3><p class="meta">Base order: '+esc(src.lab)+'. Every rule comes from the 2024 and 2025 final College Football Playoff rankings.</p><ol class="cmr-l">';
   ['titleloss','autobid','seed','bubble'].forEach(function(k){h+='<li><b>'+esc(CMR[k].t)+'.</b> '+esc(CMR[k].p)+'</li>'});
   h+='</ol>';
   if(N.length){h+='<p class="res-k">Where a rule moved or placed a team</p><ul class="cmr-w">'+N.map(function(x){return'<li data-rule="'+x.rule+'"><b>'+esc(CMR[x.rule].t)+':</b> '+esc(x.txt)+'<ul class="cmr-p">'+CMR[x.rule].ids.map(cmLink).join('')+'</ul></li>'}).join('')+'</ul>'}
@@ -266,7 +266,7 @@ function prec(P){
   else if(S.ops.some(function(o){return o.t.c==='big12'})||S.champ.big12)tag='big12';
   else if(Object.keys(S.champ).length)tag='champ';
   var p=CMN.precedents.filter(function(x){return x.tags.indexOf(tag)>=0})[0]||CMN.precedents[0];
-  return'<p class="res-pc"><b>Past committee decision:</b> '+esc(p.text)+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener">Final CFP rankings, '+p.season+'</a></p>';
+  return'<p class="res-pc"><b>Past committee decision:</b> '+esc(p.text)+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener">Final College Football Playoff rankings, '+p.season+'</a></p>';
 }
 function rsum(t){var r=RS[tid(t)];if(!r)return'';var a=[];a.push(r.w25.length+' Top 25 win'+(r.w25.length===1?'':'s'));if(r.bad.length)a.push(r.bad.length+' loss'+(r.bad.length===1?'':'es')+' outside the MSM top 50');if(r.sosr)a.push('schedule strength '+ord(r.sosr));return a.join(', ')}
 function whyHtml(P,full){
@@ -310,7 +310,7 @@ function biasHtml(P){
   if(!AP)return'';var cm=order('cm'),cr={};cm.forEach(function(x){cr[x.n]=x.r});
   var pick=T.filter(function(t){return UT[t.n]});T.slice(0,25).forEach(function(t){if(pick.length<10&&pick.indexOf(t)<0&&Math.abs(t.r-(APR[t.id]||26))>=4)pick.push(t)});
   var line=function(t){var a=APR[t.id];if(!a)return t.r<=25?'MSM ranks '+t.s+' No. '+t.r+'; AP does not rank them.':'Neither top 25 includes '+t.s+'.';var d=a-t.r;return d===0?'MSM and AP agree.':'MSM has '+t.s+' '+Math.abs(d)+' spot'+(Math.abs(d)===1?'':'s')+(d>0?' higher':' lower')+' than AP.'};
-  var h='<section class="bias" aria-labelledby="bias-h"><h2 id="bias-h">Where the rankings differ</h2><p class="meta">The MSM Rankings, '+esc(apHead())+', and the committee view'+(anyAct()?' with your what-if':'')+'. The committee view starts from the AP Top 25 until the first official CFP rankings.</p><div class="tw"><table><thead><tr><th>Team</th><th>MSM</th><th>AP</th><th>Committee view</th></tr></thead><tbody>';
+  var h='<section class="bias" aria-labelledby="bias-h"><h2 id="bias-h">Where the rankings differ</h2><p class="meta">The MSM Rankings, '+esc(apHead())+', and the committee view'+(anyAct()?' with your what-if':'')+'.</p><div class="tw"><table><thead><tr><th>Team</th><th>MSM</th><th>AP</th><th>Committee view</th></tr></thead><tbody>';
   pick.forEach(function(t){h+='<tr'+(UT[t.n]?' class="'+UC(t.n)+'"':'')+'><td>'+esc(t.s)+'<small class="bl">'+esc(line(t))+'</small></td><td>'+t.r+'</td><td>'+esc(APR[t.id]?String(APR[t.id]):'Unranked (AP)')+'</td><td>'+cr[t.n]+'</td></tr>'});
   h+='</tbody></table></div><h3>Teams in each top 25, by conference</h3><div class="tw"><table><thead><tr><th>Conference</th><th>MSM</th><th>AP</th><th>Committee view</th></tr></thead><tbody>';
   P4.concat(G6).concat(['ind']).forEach(function(c){var m=T.filter(function(t){return t.c===c&&t.r<=25}).length,a=T.filter(function(t){return t.c===c&&APR[t.id]}).length,k=cm.filter(function(t){return t.c===c&&t.r<=25}).length;if(m||a||k)h+='<tr><td>'+CN[c]+'</td><td>'+m+'</td><td>'+a+'</td><td>'+k+'</td></tr>'});
@@ -358,14 +358,14 @@ function apHead(){return AP?'AP Top 25, week '+AP.week+' (poll dated '+new Date(
 function viewNote(v){
   if(v==='msm')return'Starts from The MSM Rankings, '+D.edition+'.';
   if(v==='ap')return apHead()+'. Source: AP Top 25 via ESPN.';
-  return'Based on how the committee handled the 2024 and 2025 seasons under the 12-team format. It is not what the committee will do. '+(cmSrc().cfp?'Starts from the '+cmSrc().lab+'. Source: collegefootballplayoff.com.':'Starts from the '+apHead()+' until the first official CFP rankings. Source: AP Top 25 via ESPN.');
+  return'Based on how the committee handled the 2024 and 2025 seasons under the 12-team format. It is not what the committee will do. '+(cmSrc().cfp?'Starts from the '+cmSrc().lab+'. Source: collegefootballplayoff.com.':'Starts from the '+apHead()+' until the first official College Football Playoff rankings. Source: AP Top 25 via ESPN.');
 }
 function render(){
   var OPEN={};[].forEach.call(root.querySelectorAll('details.dx[open]'),function(d){OPEN[d.id]=1});
   var P=build(),F=P.field,A=P.auto,S=function(n){return F[n-1]},on=act(),any=anyAct();
   var fr=[[5,12],[6,11],[7,10],[8,9]],qf=[[1,'8/9',8,9],[4,'5/12',5,12],[2,'7/10',7,10],[3,'6/11',6,11]];
   var h='',dx=function(id,t,body){return body?'<details class="dx" id="'+id+'"'+(OPEN[id]?' open':'')+'><summary>'+esc(t)+'</summary><div class="dxb">'+body+'</div></details>':''};
-  var rline='<p class="res-ai">'+(MODE==='ai'?esc(C.RULES_AI)+' The AI only reads your scenario. Teams move by our Resume formula.':MODE==='pick'?'Your picks. Teams move by our Resume formula. Check the official CFP rankings.':MODE==='rules'?'The AI helper is busy right now, so our code read your scenario. Teams move by the same Resume formula. Check the official CFP rankings.':'')+'</p>';
+  var rline='<p class="res-ai">'+(MODE==='ai'?esc(C.RULES_AI)+' The AI only reads your scenario. Teams move by our Resume formula.':MODE==='pick'?'Your picks. Teams move by our Resume formula. Check the official College Football Playoff rankings.':MODE==='rules'?'The AI helper is busy right now, so our code read your scenario. Teams move by the same Resume formula. Check the official College Football Playoff rankings.':'')+'</p>';
   /* 1) compact selector: input tabs + view tabs, one tight block */
   h+='<section class="wl sel" aria-label="What-if controls"><div class="selrow">';
   h+='<div class="itabs" role="tablist" aria-label="How to build your what-if">'+[['type','Type'],['pick','Pick']].map(function(x){return'<button type="button" role="tab" id="it-'+x[0]+'" data-i="'+x[0]+'" aria-controls="ip-'+x[0]+'" aria-selected="'+(ITAB===x[0])+'" tabindex="'+(ITAB===x[0]?0:-1)+'">'+x[1]+'</button>'}).join('')+'</div>';
@@ -396,7 +396,7 @@ function render(){
   h+='<div class="vt" role="group" aria-label="Bracket view"><button type="button" data-v="full" aria-pressed="'+(VIEW==='full')+'">Full bracket</button><button type="button" data-v="rd" aria-pressed="'+(VIEW==='rd')+'">By round</button></div>';
   var fo=[[8,9],[5,12],[7,10],[6,11]];
   h+='<div class="fbx'+(VIEW==='full'?' on':'')+(ZOOM?'':' fitd')+'"><p class="fcue" aria-hidden="true">Scroll sideways for every round &rarr;</p><div class="fbw'+(ZOOM?' zm':'')+'" tabindex="0" aria-label="Full bracket, scrolls sideways"><div class="fb" role="img" aria-label="Full 12-team bracket"><div class="fc"><h4>First round</h4>'+fo.map(function(g){return'<div class="fg">'+frow(S(g[0]))+frow(S(g[1]))+'</div>'}).join('')+'</div><div class="fc"><h4>Quarters</h4>'+qf.map(function(g){return'<div class="fg">'+frow(S(g[0]))+frow(null,'W '+g[1])+'</div>'}).join('')+'</div><div class="fc"><h4>Semis</h4><div class="fg">'+frow(null,'1/8/9 side')+frow(null,'4/5/12 side')+'</div><div class="fg">'+frow(null,'2/7/10 side')+frow(null,'3/6/11 side')+'</div></div><div class="fc"><h4>Final</h4><div class="fg">'+frow(null,'Semi A winner')+frow(null,'Semi B winner')+'</div></div></div></div><button type="button" class="zb" aria-pressed="'+ZOOM+'">'+(ZOOM?'Fit to screen':'Zoom in')+'</button></div>';
-  h+='<div class="rdx'+(VIEW==='rd'?' on':'')+'"><div class="rtabs" role="tablist" aria-label="CFP round">'+RT.map(function(r,i){return'<button type="button" role="tab" id="rt-'+i+'" data-c="rd-'+i+'" aria-controls="rd-'+i+'" aria-selected="'+(i===RD)+'" tabindex="'+(i===RD?0:-1)+'">'+r[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="rdx'+(VIEW==='rd'?' on':'')+'"><div class="rtabs" role="tablist" aria-label="College Football Playoff round">'+RT.map(function(r,i){return'<button type="button" role="tab" id="rt-'+i+'" data-c="rd-'+i+'" aria-controls="rd-'+i+'" aria-selected="'+(i===RD)+'" tabindex="'+(i===RD?0:-1)+'">'+r[1]+'</button>'}).join('')+'</div>';
   h+='<div class="br"><div class="col'+(RD===0?' act':'')+'" id="rd-0" role="tabpanel" aria-labelledby="rt-0"><h3>First round</h3>';
   fr.forEach(function(g){h+='<div class="gm"><div class="lab">No. '+g[0]+' hosts No. '+g[1]+'</div>'+row(S(g[0]),A)+row(S(g[1]),A)+'</div>'});
   h+='</div><div class="col'+(RD===1?' act':'')+'" id="rd-1" role="tabpanel" aria-labelledby="rt-1"><h3>Quarterfinals</h3>';
@@ -437,7 +437,7 @@ function render(){
   h+=dx('d-why','Bubble: why in, why out',whyHtml(P,1));
   h+=dx('d-rsm','Resume cards',resumeHtml());
   h+=dx('d-bias','Bias check',biasHtml(P));
-  h+=dx('d-src','Sources and notes',(any?rline:'')+'<p class="res-vn">'+esc(viewNote(VW))+'</p>'+'<p class="wl-n">How this works: an AI helper (Cloudflare Workers AI) reads your scenario into game results. Our code moves teams with the Resume formula above and builds the field with the CFP rules. The scenario text you type is sent to Cloudflare Workers AI for processing, and MSM does not store it. Leave out personal details. Team ranks and records shown here come from our data, not the AI. These are what-ifs, not picks.</p>');
+  h+=dx('d-src','Sources and notes',(any?rline:'')+'<p class="res-vn">'+esc(viewNote(VW))+'</p>'+'<p class="wl-n">How this works: an AI helper (Cloudflare Workers AI) reads your scenario into game results. Our code moves teams with the Resume formula above and builds the field with the College Football Playoff rules. The scenario text you type is sent to Cloudflare Workers AI for processing, and MSM does not store it. Leave out personal details. Team ranks and records shown here come from our data, not the AI. These are what-ifs, not picks.</p>');
   h+='</div>';
   root.innerHTML=h;wire();fit();
 }
