@@ -80,6 +80,18 @@
         "label": "College Football Playoff Quarterfinal vs Miami",
         "site": "State Farm Stadium, Glendale, Ariz.",
         "note": "Vrbo Fiesta Bowl"
+      },
+      {
+        "iso": "2027-01-15",
+        "date": "Fri Jan 15",
+        "ha": null,
+        "opp": "",
+        "time": "5:30 PM MT",
+        "tv": "ABC/ESPN",
+        "neutral": true,
+        "label": "College Football Playoff Semifinal vs Notre Dame/Iowa winner",
+        "site": "Caesars Superdome, New Orleans",
+        "note": "Allstate Sugar Bowl"
       }
     ],
     "usu": [
@@ -182,7 +194,8 @@
       "2026-11-14",
       "2026-11-21",
       "2026-11-27",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-30"
     ],
     "usu": [
       "2026-09-05",
