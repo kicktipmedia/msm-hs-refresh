@@ -89,7 +89,7 @@
         "time": "5:30 PM MT",
         "tv": "ABC/ESPN",
         "neutral": true,
-        "label": "College Football Playoff Semifinal vs Notre Dame/Iowa winner",
+        "label": "College Football Playoff Semifinal vs Notre Dame",
         "site": "Caesars Superdome, New Orleans",
         "note": "Allstate Sugar Bowl"
       }
@@ -179,7 +179,8 @@
       "2026-11-14",
       "2026-11-21",
       "2026-11-28",
-      "2026-12-18"
+      "2026-12-18",
+      "2027-01-01"
     ],
     "utah": [
       "2026-09-03",
